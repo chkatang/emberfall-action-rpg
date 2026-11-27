@@ -1,0 +1,39 @@
+* { box-sizing: border-box; }
+:root { color-scheme: dark; --gold:#eccb75; --cyan:#77e2da; }
+html, body { width:100%; height:100%; margin:0; overflow:hidden; background:#10161a; font-family:Georgia, "Times New Roman", serif; }
+canvas { position:fixed; inset:0; width:100%; height:100%; cursor:crosshair; }
+.hud { position:absolute; inset:0; pointer-events:none; color:#edf4ef; text-shadow:0 2px 5px #000; }
+.panel { background:linear-gradient(135deg, rgba(12,24,29,.88), rgba(18,29,30,.64)); border:1px solid rgba(232,208,150,.22); box-shadow:0 8px 25px rgba(0,0,0,.22); backdrop-filter:blur(8px); }
+.identity { position:absolute; left:24px; bottom:24px; width:330px; height:88px; border-radius:18px 18px 18px 4px; display:flex; align-items:center; padding:12px; }
+.portrait { width:64px; height:64px; border:2px solid var(--gold); border-radius:50%; background:linear-gradient(145deg,#7a9c96,#263e3c); display:grid; place-items:center; font-size:32px; color:#ffe6a0; }
+.identity-text { position:absolute; left:90px; top:11px; display:flex; flex-direction:column; }
+.identity-text strong { font-size:20px; }
+.identity-text span { font-size:12px; color:#b9cbc7; margin-top:2px; }
+.bars { position:absolute; left:88px; right:12px; bottom:10px; height:38px; }
+.bar { height:15px; border:1px solid rgba(255,255,255,.2); border-radius:10px; overflow:hidden; margin-top:3px; background:rgba(0,0,0,.5); position:relative; }
+.bar span { position:absolute; inset:0 auto 0 0; width:100%; transition:width .18s; }
+.bar b { position:absolute; inset:0; text-align:center; font:11px/13px sans-serif; }
+.hp span { background:linear-gradient(90deg,#a83d42,#df6a68); }
+.energy span { background:linear-gradient(90deg,#2c9e99,#64d6cc); }
+.quest { position:absolute; top:22px; left:22px; width:260px; border-radius:4px 16px 16px 16px; padding:14px 16px; }
+.quest span, .quest strong, .quest small { display:block; }
+.eyebrow { color:var(--gold); font:11px sans-serif; letter-spacing:.18em; }
+.quest strong { margin:5px 0 3px; }
+.quest small { color:#c8d5d2; }
+.controls { position:absolute; right:20px; bottom:20px; border-radius:14px; padding:9px 12px; display:grid; grid-template-columns:repeat(3, 82px); gap:5px 8px; }
+.controls div { display:flex; align-items:center; gap:5px; font:11px sans-serif; color:#bfd0cc; }
+kbd { min-width:29px; height:25px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.25); border-radius:5px; background:rgba(255,255,255,.08); color:#fff; font:11px sans-serif; box-shadow:inset 0 -2px rgba(0,0,0,.25); }
+.title-card { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; background:radial-gradient(circle, rgba(26,55,55,.12), rgba(8,14,16,.82)); color:white; text-align:center; transition:opacity .6s, visibility .6s; }
+.title-card.hidden { opacity:0; visibility:hidden; }
+.title-mark { width:66px; height:66px; border:1px solid var(--gold); transform:rotate(45deg); display:grid; place-items:center; color:var(--gold); font-size:25px; margin-bottom:28px; }
+.title-mark::first-line { transform:rotate(-45deg); }
+.title-card p { color:#d8c592; letter-spacing:.4em; font-size:11px; }
+.title-card h1 { margin:5px 0 30px; font-size:clamp(48px,8vw,96px); letter-spacing:.12em; font-weight:400; text-shadow:0 6px 24px #000; }
+.title-card button { pointer-events:auto; border:1px solid rgba(236,203,117,.7); background:rgba(14,30,31,.75); color:white; border-radius:3px; padding:13px 36px; font:13px Georgia; letter-spacing:.12em; cursor:pointer; }
+.title-card button:hover { background:rgba(236,203,117,.18); }
+.toast { position:absolute; top:25%; left:50%; transform:translate(-50%, -20px); color:#fff2b3; font-size:22px; letter-spacing:.05em; opacity:0; transition:.35s; text-shadow:0 3px 8px #000; }
+.toast.show { opacity:1; transform:translate(-50%,0); }
+#damageNumbers { position:absolute; inset:0; pointer-events:none; }
+.damage { position:absolute; color:#fff5c2; font:bold 18px sans-serif; text-shadow:0 2px 4px #000; animation:damage 700ms ease-out forwards; }
+@keyframes damage { to { transform:translateY(-55px) scale(.8); opacity:0; } }
+@media (max-width:700px) { .controls { display:none; } .quest { top:10px; left:10px; } .identity { left:10px; bottom:10px; width:300px; } }
