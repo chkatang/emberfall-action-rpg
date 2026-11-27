@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emberfall — Action RPG</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="game" aria-label="Emberfall game canvas"></canvas>
+
+    <div id="hud" class="hud">
+      <section class="identity panel">
+        <div class="portrait">A</div>
+        <div class="identity-text">
+          <strong id="heroName">Aerin</strong>
+          <span id="levelText">Lv. 1 · Wayfinder</span>
+        </div>
+        <div class="bars">
+          <div class="bar hp"><span id="hpFill"></span><b id="hpText">100 / 100</b></div>
+          <div class="bar energy"><span id="energyFill"></span><b id="energyText">100 / 100</b></div>
+        </div>
+      </section>
+
+      <section class="quest panel">
+        <span class="eyebrow">QUEST</span>
+        <strong id="questTitle">Ashes at the Gate</strong>
+        <small id="questText">Defeat the wildlings · 0/5</small>
+      </section>
+
+      <section class="controls panel">
+        <div><kbd>WASD</kbd><span>Move</span></div>
+        <div><kbd>Mouse</kbd><span>Aim</span></div>
+        <div><kbd>LMB</kbd><span>Attack</span></div>
+        <div><kbd>Space</kbd><span>Dash</span></div>
+        <div><kbd>E</kbd><span>Ability</span></div>
+        <div><kbd>Q</kbd><span>Ultimate</span></div>
+      </section>
+    </div>
+
+    <div id="titleCard" class="title-card">
+      <div class="title-mark">EF</div>
+      <p>THE ASHEN FRONTIER</p>
+      <h1>EMBERFALL</h1>
+      <button id="startButton">Begin Journey</button>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <div id="damageNumbers"></div>
+    <script src="game.js"></script>
+  </body>
+</html>
